@@ -2,11 +2,18 @@ from TDStoreTools import StorageManager
 import TDFunctions as TDF
 import numpy as np
 import torch
-import os 
+import os
 import webbrowser
 import json
 from datetime import datetime
 import webbrowser
+
+# Apply torch.xpu patch before importing StreamDiffusion
+try:
+	from fix_torch_xpu import patch_torch_xpu
+	patch_torch_xpu()
+except Exception as e:
+	print(f"Warning: Could not apply torch.xpu patch: {e}")
 
 try:
 	from StreamDiffusion.utils.wrapper import StreamDiffusionWrapper

@@ -53,7 +53,7 @@ if not exist .venv (
     echo Installation complete.
     
     echo Launching WebUI...
-    python StreamDiffusion\webui.py || (
+    python webui_wrapper.py || (
         echo No launch file found
         pause
         exit /b 1
@@ -77,7 +77,7 @@ if not exist .venv (
     )
   
     echo Launching WebUI...
-    python StreamDiffusion\webui.py || (
+    python webui_wrapper.py || (
         echo No launch file found
         pause
         exit /b 1
